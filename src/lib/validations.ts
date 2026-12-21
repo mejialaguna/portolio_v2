@@ -1,18 +1,10 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const contactFormSchema = z.object({
-  name: z.string().trim().min(1, { message: 'Name is required' }).max(100),
-  email: z.string().email({ message: 'Email is required' }),
-  subject: z
-    .string()
-    .trim()
-    .min(10, { message: 'Subject should be more than 10 character' })
-    .max(100),
-  message: z
-    .union([z.literal(''), z.string().trim().max(1000)])
-    .refine((value) => value !== '', {
-      message: 'this is required to be able to contact me.',
-    }),
+  name: z.string().trim().min(1, "Enter your name.").max(100),
+  email: z.string().trim().email("Enter a valid email address.").max(254),
+  subject: z.string().trim().min(1, "Enter a subject.").max(100),
+  message: z.string().trim().min(1, "Enter a message.").max(1000),
 });
 
 export type TContactForm = z.infer<typeof contactFormSchema>;

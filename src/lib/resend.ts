@@ -1,31 +1,24 @@
-'use server';
+"use server";
 
-import { Resend } from 'resend';
+import { Resend } from "resend";
 
-import type { TContactForm } from './validations';
-const resend = new Resend(process.env.RESEND_KEY);
+import { contactFormSchema, type TContactForm } from "./validations";
 
-export const sendEmail = async (formData: TContactForm) => {
-  const { name, email, subject, message } = formData;
-  const recipientEmail = process.env.EMAIL_KEY;
-  const resendEmail = process.env.RESEND_EMAIL;
-
-  if (!recipientEmail || !resendEmail) {
-    return {
-      error: `${!recipientEmail ? 'Recipient' : 'Resend'} email is not set in environment variables`,
-    };
+export async function sendEmail(formData: TContactForm) {
+  const parsed = contactFormSchema.safeParse(formData);
+  const { RESEND_KEY, EMAIL_KEY, RESEND_EMAIL } = process.env;
+  if (!parsed.success || !RESEND_KEY || !EMAIL_KEY || !RESEND_EMAIL) {
+    return { sent: false };
   }
 
-  try {
-    const data = await resend.emails.send({
-      to: recipientEmail,
-      from: resendEmail,
-      subject: `${subject}`,
-      text: `Sender: ${name} (${email})\n\n${message}`,
-    });
-
-    return { data };
-  } catch (error) {
-    return { error };
-  }
-};
+  const { name, email, subject, message } = parsed.data;
+  const resend = new Resend(RESEND_KEY);
+  const { data, error } = await resend.emails.send({
+    to: EMAIL_KEY,
+    from: RESEND_EMAIL,
+    replyTo: email,
+    subject,
+    text: `Sender: ${name} (${email})\n\n${message}`,
+  });
+  return { sent: Boolean(data?.id && !error) };
+}

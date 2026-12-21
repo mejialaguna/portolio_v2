@@ -1,121 +1,100 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import Link from 'next/link';
-import React from 'react';
+import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { projects } from "@/lib/portfolio";
 
-interface ProjectsProps {
-  projects: {
-    name: string;
-    description: string;
-    stack: string[];
-    DeploymentSite: string;
-    sourceCode: string;
-    livePreview: string;
-    image: string;
-    shouldShow: boolean;
-  }[];
+import { SectionTitle } from "./sectionTitle";
+
+function Project({ project }: { project: (typeof projects)[number] }) {
+  const { name, description, art, livePreview, stack, sourceCode } = project;
+  return (
+    <article className={art ? "project" : "archive-project"}>
+      {art && (
+        <a
+          className={`cover ${art}`}
+          href={livePreview}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Try ${name}`}
+          tabIndex={-1}
+        >
+          <Image
+            src={`/art/${art}.png`}
+            alt=""
+            width={232}
+            height={152}
+            unoptimized
+          />
+        </a>
+      )}
+      <div className="details">
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <ul className="tags">
+          {stack.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="project-links">
+        {livePreview && (
+          <a
+            href={livePreview}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} live demo`}
+          >
+            Live demo <ArrowUpRight size={16} />
+          </a>
+        )}
+        <a
+          href={sourceCode}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} source on GitHub`}
+        >
+          <Github size={16} /> Code
+        </a>
+      </div>
+    </article>
+  );
 }
 
-export const Projects = ({ projects }: ProjectsProps) => {
+export function Projects() {
+  const [expanded, setExpanded] = useState(false);
   return (
-    <section className='py-24 justify-items-center'>
-      <div className='container'>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className='mb-12 text-center'
+    <section id="projects" className="wrap section">
+      <div className="section-header">
+        <SectionTitle
+          icon="folder"
+          title={expanded ? "All projects" : "Selected projects"}
+        />
+        <button
+          aria-expanded={expanded}
+          aria-controls="archive"
+          onClick={() => setExpanded(!expanded)}
         >
-          <h2 className='text-3xl font-bold'>Featured Projects</h2>
-          <p className='mx-auto mt-4 max-w-2xl text-lg text-muted-foreground'>
-            A selection of my recent work
-          </p>
-        </motion.div>
-
-        <div className='grid gap-8 md:grid-cols-2 lg:grid-cols-3'>
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              className='h-full'
-            >
-              <Card className='overflow-hidden flex flex-col h-full pt-0 pb-6'>
-                <div className='aspect-video overflow-hidden'>
-                  <motion.img
-                    src={project.image}
-                    alt={project.name}
-                    className='h-full w-full object-cover'
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                </div>
-                <CardHeader>
-                  <CardTitle>{project.name}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent className='flex-grow'>
-                  <div className='flex flex-wrap gap-2'>
-                    {project.stack.map((tag, i) => (
-                      <span
-                        key={i}
-                        className='rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary'
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </CardContent>
-                <CardFooter className='flex justify-between mt-auto'>
-                  <Link
-                    href={project.sourceCode}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='flex flex-row gap-2 cursor-pointer p-[5px_12px]
-                    content-center rounded-md text-black border text-sm'
-                  >
-                    Code
-                  </Link>
-                  {project?.shouldShow ? (
-                    <Link
-                      href={project.livePreview}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='flex flex-row gap-2 cursor-pointer p-[5px_12px]
-                    content-center rounded-md text-white bg-black border text-sm'
-                    >
-                      Live Demo
-                      <ExternalLink className='h-4 w-4' />
-                    </Link>
-                  ) : (
-                    <p
-                      className='flex flex-row gap-2 p-[5px_12px]
-                    content-center rounded-md text-white bg-black border text-sm'
-                    >
-                      Under Maintenance
-                    </p>
-                  )}
-                </CardFooter>
-              </Card>
-            </motion.div>
+          {expanded ? "Show fewer" : "View all projects"}{" "}
+          <ChevronDown size={17} />
+        </button>
+      </div>
+      <div className="project-grid">
+        {projects
+          .filter((p) => p.art)
+          .map((project) => (
+            <Project key={project.name} project={project} />
           ))}
-        </div>
+      </div>
+      <div id="archive" hidden={!expanded}>
+        {projects
+          .filter((p) => !p.art)
+          .map((project) => (
+            <Project key={project.name} project={project} />
+          ))}
       </div>
     </section>
   );
-};
+}

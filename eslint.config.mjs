@@ -14,7 +14,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['.next/**'], // ✅ ignore rule
+    ignores: ['.next/**', 'next-env.d.ts'], // ✅ ignore rule
   },
   ...compat.extends(
     'eslint:recommended',

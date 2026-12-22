@@ -54,7 +54,17 @@ const projects: PortfolioProject[] = [
     name: 'Market & Story',
     description:
       'Shop curated products, read related stories, and ask an AI assistant to find items or add them to the cart.',
-    stack: ['Next.js', 'OpenAI', 'pgvector'],
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'PostgreSQL',
+      'pgvector',
+      'Prisma',
+      'OpenAI',
+      'Vercel AI SDK',
+      'NextAuth',
+    ],
     sourceCode: 'https://github.com/mejialaguna/market_and_story',
     livePreview: 'https://market-and-story.vercel.app/',
   },

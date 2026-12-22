@@ -1,6 +1,6 @@
-import { experience } from "@/lib/portfolio";
+import { experience } from '@/lib/portfolio';
 
-import { SectionTitle } from "./sectionTitle";
+import { SectionTitle } from './sectionTitle';
 
 export function Experience() {
   return (

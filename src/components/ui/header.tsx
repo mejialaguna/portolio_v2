@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import { useTheme } from "next-themes";
-import { useRef, useState } from "react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useTheme } from 'next-themes';
+import { useRef, useState } from 'react';
 
-const sections = ["Projects", "Experience", "Skills", "Contact"];
+const sections = ['Projects', 'Experience', 'Skills', 'Contact'];
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -17,7 +17,7 @@ export function Header() {
     <header
       id="top"
       onKeyDown={(event) => {
-        if (open && event.key === "Escape") {
+        if (open && event.key === 'Escape') {
           setOpen(false);
           menu.current?.focus();
         }
@@ -45,7 +45,7 @@ export function Header() {
           <button
             className="theme"
             aria-label="Toggle dark mode"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
             <Moon size={20} className="moon" />
             <Sun size={20} className="sun" />
@@ -64,7 +64,7 @@ export function Header() {
             {open ? <X /> : <Menu />}
           </button>
         </div>
-        <nav id="navigation" aria-label="Main" className={open ? "open" : ""}>
+        <nav id="navigation" aria-label="Main" className={open ? 'open' : ''}>
           {sections.map((section) => (
             <a
               key={section}

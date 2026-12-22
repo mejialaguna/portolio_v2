@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
+import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
 
-import { projects } from "@/lib/portfolio";
+import { projects } from '@/lib/portfolio';
 
-import { SectionTitle } from "./sectionTitle";
+import { SectionTitle } from './sectionTitle';
 
 function Project({ project }: { project: (typeof projects)[number] }) {
   const { name, description, art, livePreview, stack, sourceCode } = project;
   return (
-    <article className={art ? "project" : "archive-project"}>
+    <article className={art ? 'project' : 'archive-project'}>
       {art && (
         <a
           className={`cover ${art}`}
@@ -70,14 +70,14 @@ export function Projects() {
       <div className="section-header">
         <SectionTitle
           icon="folder"
-          title={expanded ? "All projects" : "Selected projects"}
+          title={expanded ? 'All projects' : 'Selected projects'}
         />
         <button
           aria-expanded={expanded}
           aria-controls="archive"
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "Show fewer" : "View all projects"}{" "}
+          {expanded ? 'Show fewer' : 'View all projects'}{' '}
           <ChevronDown size={17} />
         </button>
       </div>

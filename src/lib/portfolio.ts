@@ -1,24 +1,24 @@
 const about = {
-  name: "Jose L. Mejia",
-  role: "Front-End Engineer",
-  location: "Ridgefield Park, NJ",
+  name: 'Jose L. Mejia',
+  role: 'Front-End Engineer',
+  location: 'Ridgefield Park, NJ',
   intro:
-    "I use React and TypeScript to make news more accessible at The Philadelphia Inquirer. " +
-    "I also build Agentic AI development workflow.",
+    'I use React and TypeScript to make news more accessible at The Philadelphia Inquirer. ' +
+    'I also build Agentic AI development workflow.',
   social: {
-    linkedin: "https://www.linkedin.com/in/jose-mejia-react-ai/",
-    github: "https://github.com/mejialaguna",
+    linkedin: 'https://www.linkedin.com/in/jose-mejia-react-ai/',
+    github: 'https://github.com/mejialaguna',
   },
 };
 
 const helpCenter = {
-  name: "AI Help Center",
-  art: "help",
+  name: 'AI Help Center',
+  art: 'help',
   description:
-    "Ask a question about a web page or pasted text. Each answer links back to the paragraph that supports it.",
-  stack: ["Next.js", "Claude API", "PostgreSQL"],
-  sourceCode: "https://github.com/mejialaguna/ai-help-center",
-  livePreview: "https://ai-help-center-pi.vercel.app/",
+    'Ask a question about a web page or pasted text. Each answer links back to the paragraph that supports it.',
+  stack: ['Next.js', 'Claude API', 'PostgreSQL'],
+  sourceCode: 'https://github.com/mejialaguna/ai-help-center',
+  livePreview: 'https://ai-help-center-pi.vercel.app/',
 };
 
 type PortfolioProject = {
@@ -33,154 +33,154 @@ type PortfolioProject = {
 const projects: PortfolioProject[] = [
   helpCenter,
   {
-    name: "AI Content Generator",
-    art: "content",
+    name: 'AI Content Generator',
+    art: 'content',
     description:
-      "Set the tone and watch a blog post, product description, or social caption appear as it’s written.",
-    stack: ["TypeScript", "OpenAI", "Prisma"],
-    sourceCode: "https://github.com/mejialaguna/content_creator",
-    livePreview: "https://content-creator-green.vercel.app/",
+      'Set the tone and watch a blog post, product description, or social caption appear as it’s written.',
+    stack: ['TypeScript', 'OpenAI', 'Prisma'],
+    sourceCode: 'https://github.com/mejialaguna/content_creator',
+    livePreview: 'https://content-creator-green.vercel.app/',
   },
   {
-    name: "PetCare",
-    art: "pets",
+    name: 'PetCare',
+    art: 'pets',
     description:
-      "Pet daycare teams can manage profiles, track stays, and keep care details in one place.",
-    stack: ["Next.js", "Prisma", "Stripe"],
-    sourceCode: "https://github.com/mejialaguna/pet_shop",
-    livePreview: "https://pet-shop-day-care.vercel.app/",
+      'Pet daycare teams can manage profiles, track stays, and keep care details in one place.',
+    stack: ['Next.js', 'Prisma', 'Stripe'],
+    sourceCode: 'https://github.com/mejialaguna/pet_shop',
+    livePreview: 'https://pet-shop-day-care.vercel.app/',
   },
   {
-    name: "Shop with Me",
+    name: 'Shop with Me',
     description:
-      "Browse a storefront, manage a cart, pay with PayPal, and track orders.",
-    stack: ["Next.js", "Zustand", "PayPal"],
-    sourceCode: "https://github.com/mejialaguna/shopWithMe",
-    livePreview: "https://shop-with-me-self.vercel.app/",
+      'Browse a storefront, manage a cart, pay with PayPal, and track orders.',
+    stack: ['Next.js', 'Zustand', 'PayPal'],
+    sourceCode: 'https://github.com/mejialaguna/shopWithMe',
+    livePreview: 'https://shop-with-me-self.vercel.app/',
   },
   {
-    name: "Journey Diary",
-    description: "Keep a private journal with dated entries and photos.",
-    stack: ["React", "Redux Toolkit", "Firebase"],
-    sourceCode: "https://github.com/mejialaguna/Journal_Diary",
-    livePreview: "https://journal-diary-nine.vercel.app/",
+    name: 'Journey Diary',
+    description: 'Keep a private journal with dated entries and photos.',
+    stack: ['React', 'Redux Toolkit', 'Firebase'],
+    sourceCode: 'https://github.com/mejialaguna/Journal_Diary',
+    livePreview: 'https://journal-diary-nine.vercel.app/',
   },
   {
-    name: "Portfolio",
+    name: 'Portfolio',
     description:
-      "The site you’re browsing, with original pixel art and a printable résumé.",
-    stack: ["Next.js", "TypeScript", "Resend"],
-    sourceCode: "https://github.com/mejialaguna/portolio_v2",
-    livePreview: "/#top",
+      'The site you’re browsing, with original pixel art and a printable résumé.',
+    stack: ['Next.js', 'TypeScript', 'Resend'],
+    sourceCode: 'https://github.com/mejialaguna/portolio_v2',
+    livePreview: '/#top',
   },
 ];
 
 const experience = [
   {
-    company: "The Philadelphia Inquirer",
-    role: "Frontend Developer",
-    dates: "May 2023 – Present",
+    company: 'The Philadelphia Inquirer',
+    role: 'Frontend Developer',
+    dates: 'May 2023 – Present',
     description:
-      "I build React components for the newsroom and lead accessibility and SEO improvements. " +
-      "Fixing defects in our design system reduced production downtime by 15%.",
+      'I build React components for the newsroom and lead accessibility and SEO improvements. ' +
+      'Fixing defects in our design system reduced production downtime by 15%.',
   },
   {
-    company: "Johnson & Johnson",
-    role: "Full Stack Developer",
-    dates: "Sep 2022 – Apr 2023",
+    company: 'Johnson & Johnson',
+    role: 'Full Stack Developer',
+    dates: 'Sep 2022 – Apr 2023',
     description:
-      "Built reusable React components and connected them to SAP for a global recruiting platform. " +
-      "User engagement rose 15%.",
+      'Built reusable React components and connected them to SAP for a global recruiting platform. ' +
+      'User engagement rose 15%.',
   },
   {
-    company: "CVS Health",
-    role: "Frontend Developer",
-    dates: "Apr 2022 – Sep 2022",
+    company: 'CVS Health',
+    role: 'Frontend Developer',
+    dates: 'Apr 2022 – Sep 2022',
     description:
-      "Migrated a legacy application to Next.js and TypeScript, cutting development time by 20%. " +
-      "Added accessibility features and expanded unit and end-to-end tests.",
+      'Migrated a legacy application to Next.js and TypeScript, cutting development time by 20%. ' +
+      'Added accessibility features and expanded unit and end-to-end tests.',
   },
   {
-    company: "Parras Inc.",
-    role: "Full Stack Developer",
-    dates: "Aug 2020 – Apr 2022",
+    company: 'Parras Inc.',
+    role: 'Full Stack Developer',
+    dates: 'Aug 2020 – Apr 2022',
     description:
-      "Led full-stack development with React. A reusable component library cut development time by 25%.",
+      'Led full-stack development with React. A reusable component library cut development time by 25%.',
   },
 ];
 
 const skills = [
   {
-    name: "Front end",
+    name: 'Front end',
     tools: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Redux",
-      "HTML",
-      "CSS",
-      "Sass",
-      "Tailwind CSS",
-      "Material UI",
+      'React',
+      'Next.js',
+      'TypeScript',
+      'JavaScript',
+      'Redux',
+      'HTML',
+      'CSS',
+      'Sass',
+      'Tailwind CSS',
+      'Material UI',
     ],
   },
   {
-    name: "Back end & data",
+    name: 'Back end & data',
     tools: [
-      "Node.js",
-      "Express",
-      "REST APIs",
-      "GraphQL",
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma",
+      'Node.js',
+      'Express',
+      'REST APIs',
+      'GraphQL',
+      'PostgreSQL',
+      'MongoDB',
+      'Prisma',
     ],
   },
   {
-    name: "AI engineering",
+    name: 'AI engineering',
     tools: [
-      "Claude Code",
-      "OpenAI Codex",
-      "MCP",
-      "Context engineering",
-      "Prompt engineering",
-      "Agent orchestration",
+      'Claude Code',
+      'OpenAI Codex',
+      'MCP',
+      'Context engineering',
+      'Prompt engineering',
+      'Agent orchestration',
     ],
   },
   {
-    name: "Web quality",
+    name: 'Web quality',
     tools: [
-      "Design systems",
-      "WCAG accessibility",
-      "SEO",
-      "Core Web Vitals",
-      "Jest",
-      "Unit testing",
-      "End-to-end testing",
+      'Design systems',
+      'WCAG accessibility',
+      'SEO',
+      'Core Web Vitals',
+      'Jest',
+      'Unit testing',
+      'End-to-end testing',
     ],
   },
   {
-    name: "Delivery & collaboration",
+    name: 'Delivery & collaboration',
     tools: [
-      "Git",
-      "CI/CD",
-      "Jenkins",
-      "CircleCI",
-      "Docker",
-      "AWS",
-      "Figma",
-      "Jira",
-      "Confluence",
-      "Postman",
-      "Agile / Scrum",
+      'Git',
+      'CI/CD',
+      'Jenkins',
+      'CircleCI',
+      'Docker',
+      'AWS',
+      'Figma',
+      'Jira',
+      'Confluence',
+      'Postman',
+      'Agile / Scrum',
     ],
   },
 ];
 
 const tooling =
-  "I built a system that gives coding agents context across 14 areas of a React codebase. " +
-  "I also wrote 13+ hooks to protect sensitive files, format edits, and check code before a push. " +
-  "For larger changes, I compare independent plans from Claude Code and OpenAI Codex before implementation.";
+  'I built a system that gives coding agents context across 14 areas of a React codebase. ' +
+  'I also wrote 13+ hooks to protect sensitive files, format edits, and check code before a push. ' +
+  'For larger changes, I compare independent plans from Claude Code and OpenAI Codex before implementation.';
 
 export { about, projects, helpCenter, experience, skills, tooling };

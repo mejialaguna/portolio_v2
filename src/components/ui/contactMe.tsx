@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, Send } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ArrowUpRight, Send } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 
-import { about } from "@/lib/portfolio";
-import { sendEmail } from "@/lib/resend";
-import { contactFormSchema, type TContactForm } from "@/lib/validations";
+import { about } from '@/lib/portfolio';
+import { sendEmail } from '@/lib/resend';
+import { contactFormSchema, type TContactForm } from '@/lib/validations';
 
-import { SectionTitle } from "./sectionTitle";
+import { SectionTitle } from './sectionTitle';
 
 const fields = [
-  { name: "name", label: "Name" },
-  { name: "email", label: "Email" },
-  { name: "subject", label: "Subject" },
-  { name: "message", label: "Message" },
+  { name: 'name', label: 'Name' },
+  { name: 'email', label: 'Email' },
+  { name: 'subject', label: 'Subject' },
+  { name: 'message', label: 'Message' },
 ] as const;
 
 export function ContactMe() {
@@ -32,7 +32,7 @@ export function ContactMe() {
     try {
       const result = await sendEmail(data);
       if (result.sent) {
-        toast.success("Message sent. Thanks for getting in touch!");
+        toast.success('Message sent. Thanks for getting in touch!');
         reset();
         return;
       }
@@ -40,7 +40,7 @@ export function ContactMe() {
       // A network error leaves the draft intact, just like a delivery error.
     }
     toast.error(
-      "Couldn’t send your message. Please try again or reach out on LinkedIn.",
+      'Couldn’t send your message. Please try again or reach out on LinkedIn.',
     );
   }
 
@@ -74,16 +74,16 @@ export function ContactMe() {
             ...register(name),
             id: name,
             required: true,
-            "aria-invalid": Boolean(errors[name]),
-            "aria-describedby": errors[name] ? `${name}-error` : undefined,
+            'aria-invalid': Boolean(errors[name]),
+            'aria-describedby': errors[name] ? `${name}-error` : undefined,
           };
           return (
             <div key={name}>
               <label htmlFor={name}>{label}</label>
-              {name === "message" ? (
+              {name === 'message' ? (
                 <textarea rows={5} {...props} />
               ) : (
-                <input type={name === "email" ? "email" : "text"} {...props} />
+                <input type={name === 'email' ? 'email' : 'text'} {...props} />
               )}
               {errors[name] && (
                 <p id={`${name}-error`} role="alert">
@@ -94,7 +94,7 @@ export function ContactMe() {
           );
         })}
         <button className="button primary" disabled={isSubmitting}>
-          {isSubmitting ? "Sending…" : "Send message"} <Send size={16} />
+          {isSubmitting ? 'Sending…' : 'Send message'} <Send size={16} />
         </button>
       </form>
     </section>

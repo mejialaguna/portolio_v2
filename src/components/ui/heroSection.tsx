@@ -1,7 +1,7 @@
-import { ArrowDown, Github, Linkedin, MapPin } from "lucide-react";
-import Image from "next/image";
+import { ArrowDown, Github, Linkedin, MapPin } from 'lucide-react';
+import Image from 'next/image';
 
-import { about } from "@/lib/portfolio";
+import { about } from '@/lib/portfolio';
 
 export function HeroSection() {
   return (

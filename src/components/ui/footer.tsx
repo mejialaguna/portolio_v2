@@ -1,6 +1,6 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp } from 'lucide-react';
 
-import { about } from "@/lib/portfolio";
+import { about } from '@/lib/portfolio';
 
 export function Footer() {
   return (

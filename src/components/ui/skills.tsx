@@ -1,6 +1,6 @@
-import { skills, tooling } from "@/lib/portfolio";
+import { skills, tooling } from '@/lib/portfolio';
 
-import { SectionTitle } from "./sectionTitle";
+import { SectionTitle } from './sectionTitle';
 
 export function Skills() {
   return (

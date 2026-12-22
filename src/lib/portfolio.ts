@@ -51,6 +51,14 @@ const projects: PortfolioProject[] = [
     livePreview: 'https://pet-shop-day-care.vercel.app/',
   },
   {
+    name: 'Market & Story',
+    description:
+      'Shop curated products, read related stories, and ask an AI assistant to find items or add them to the cart.',
+    stack: ['Next.js', 'OpenAI', 'pgvector'],
+    sourceCode: 'https://github.com/mejialaguna/market_and_story',
+    livePreview: 'https://market-and-story.vercel.app/',
+  },
+  {
     name: 'Shop with Me',
     description:
       'Browse a storefront, manage a cart, pay with PayPal, and track orders.',

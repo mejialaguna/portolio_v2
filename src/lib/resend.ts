@@ -1,8 +1,8 @@
-"use server";
+'use server';
 
-import { Resend } from "resend";
+import { Resend } from 'resend';
 
-import { contactFormSchema, type TContactForm } from "./validations";
+import { contactFormSchema, type TContactForm } from './validations';
 
 export async function sendEmail(formData: TContactForm) {
   const parsed = contactFormSchema.safeParse(formData);

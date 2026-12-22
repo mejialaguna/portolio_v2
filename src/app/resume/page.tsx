@@ -1,5 +1,5 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 
 import {
   about,
@@ -7,9 +7,9 @@ import {
   helpCenter,
   skills,
   tooling,
-} from "@/lib/portfolio";
+} from '@/lib/portfolio';
 
-import { PrintButton } from "./printButton";
+import { PrintButton } from './printButton';
 
 export const metadata = { title: `${about.name} | Résumé` };
 
@@ -30,7 +30,7 @@ export default function Resume() {
         <Link href="/#contact">Contact</Link>
       </div>
       <p>
-        {about.role} with 5+ years in front-end and full-stack development.{" "}
+        {about.role} with 5+ years in front-end and full-stack development.{' '}
         {about.intro} I speak English and Spanish.
       </p>
       <h2>Experience</h2>
@@ -47,14 +47,14 @@ export default function Resume() {
       <p>{tooling}</p>
       <p>
         <a href={helpCenter.livePreview}>AI Help Center</a> streams answers with
-        paragraph citations. Its{" "}
+        paragraph citations. Its{' '}
         <a href={helpCenter.sourceCode}>evaluation suite</a> checks answer
         quality across 41 cases.
       </p>
       <h2>Skills</h2>
       {skills.map(({ name, tools }) => (
         <p key={name}>
-          <strong>{name}</strong> · {tools.join(", ")}
+          <strong>{name}</strong> · {tools.join(', ')}
         </p>
       ))}
       <h2>Education</h2>

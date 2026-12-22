@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from 'next/image';
 
 export function SectionTitle({ icon, title }: { icon: string; title: string }) {
   return (

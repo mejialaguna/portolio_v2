@@ -69,6 +69,26 @@ const projects: PortfolioProject[] = [
     livePreview: 'https://market-and-story.vercel.app/',
   },
   {
+    name: 'Cripto Tracker',
+    description:
+      'Follow live crypto prices, ask an AI agent about the market and news, and see how often forecasts are right.',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Claude API',
+      'LangChain',
+      'LangGraph',
+      'RAG',
+      'pgvector',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Jest',
+    ],
+    sourceCode: 'https://github.com/mejialaguna/cripto-tracker',
+    livePreview: 'https://cripto-tracker-pi.vercel.app/',
+  },
+  {
     name: 'Shop with Me',
     description:
       'Browse a storefront, manage a cart, pay with PayPal, and track orders.',

@@ -31,45 +31,9 @@ type PortfolioProject = {
 };
 
 const projects: PortfolioProject[] = [
-  helpCenter,
-  {
-    name: 'AI Content Generator',
-    art: 'content',
-    description:
-      'Set the tone and watch a blog post, product description, or social caption appear as it’s written.',
-    stack: ['TypeScript', 'OpenAI', 'Prisma'],
-    sourceCode: 'https://github.com/mejialaguna/content_creator',
-    livePreview: 'https://content-creator-green.vercel.app/',
-  },
-  {
-    name: 'PetCare',
-    art: 'pets',
-    description:
-      'Pet daycare teams can manage profiles, track stays, and keep care details in one place.',
-    stack: ['Next.js', 'Prisma', 'Stripe'],
-    sourceCode: 'https://github.com/mejialaguna/pet_shop',
-    livePreview: 'https://pet-shop-day-care.vercel.app/',
-  },
-  {
-    name: 'Market & Story',
-    description:
-      'Shop curated products, read related stories, and ask an AI assistant to find items or add them to the cart.',
-    stack: [
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'PostgreSQL',
-      'pgvector',
-      'Prisma',
-      'OpenAI',
-      'Vercel AI SDK',
-      'NextAuth',
-    ],
-    sourceCode: 'https://github.com/mejialaguna/market_and_story',
-    livePreview: 'https://market-and-story.vercel.app/',
-  },
   {
     name: 'Cripto Tracker',
+    art: 'crypto',
     description:
       'Follow live crypto prices, ask an AI agent about the market and news, and see how often forecasts are right.',
     stack: [
@@ -87,6 +51,42 @@ const projects: PortfolioProject[] = [
     ],
     sourceCode: 'https://github.com/mejialaguna/cripto-tracker',
     livePreview: 'https://cripto-tracker-pi.vercel.app/',
+  },
+  {
+    name: 'Market & Story',
+    art: 'market',
+    description:
+      'Shop curated products, read related stories, and ask an AI assistant to find items or add them to the cart.',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'PostgreSQL',
+      'pgvector',
+      'Prisma',
+      'OpenAI',
+      'Vercel AI SDK',
+      'NextAuth',
+    ],
+    sourceCode: 'https://github.com/mejialaguna/market_and_story',
+    livePreview: 'https://market-and-story.vercel.app/',
+  },
+  helpCenter,
+  {
+    name: 'PetCare',
+    description:
+      'Pet daycare teams can manage profiles, track stays, and keep care details in one place.',
+    stack: ['Next.js', 'Prisma', 'Stripe'],
+    sourceCode: 'https://github.com/mejialaguna/pet_shop',
+    livePreview: 'https://pet-shop-day-care.vercel.app/',
+  },
+  {
+    name: 'AI Content Generator',
+    description:
+      'Set the tone and watch a blog post, product description, or social caption appear as it’s written.',
+    stack: ['TypeScript', 'OpenAI', 'Prisma'],
+    sourceCode: 'https://github.com/mejialaguna/content_creator',
+    livePreview: 'https://content-creator-green.vercel.app/',
   },
   {
     name: 'Shop with Me',

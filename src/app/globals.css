@@ -440,11 +440,11 @@ footer a:hover,
 .help {
   --tint: #dce9ff;
 }
-.content {
-  --tint: #ece4ff;
+.crypto {
+  --tint: #d3f4e4;
 }
-.pets {
-  --tint: #ffe9cf;
+.market {
+  --tint: #ffe1e8;
 }
 .details {
   flex: 1;
